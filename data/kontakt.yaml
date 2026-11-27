@@ -1,6 +1,8 @@
-name: Carsten Lex
-rolle: Präsident
-telefon_anzeige: "079 943 15 56"
-telefon_international: "41799431556"
-email: info@pirates-basketball.ch
-whatsapp_text: "Hallo, ich interessiere mich für ein Probetraining."
+arbon:
+  name: Carsten Lex
+  rolle: Präsident
+  telefon_anzeige: "079 943 15 56"
+  telefon_international: "41799431556"
+  email: info@pirates-basketball.ch
+  whatsapp_text: "Hallo, ich interessiere mich für ein Probetraining."
+  button_text: "Schreib uns auf WhatsApp"

@@ -1,4 +1,4 @@
-{{ $kontakt := hugo.Data.kontakt }}
+{{ $kontakt := hugo.Data.kontakt.arbon }}
 {{ if not $kontakt }}{{ errorf "kontakt: data/kontakt.yaml fehlt" }}{{ end }}
 {{ if not $kontakt.name }}{{ errorf "kontakt: Pflichtfeld name fehlt" }}{{ end }}
 {{ if not $kontakt.rolle }}{{ errorf "kontakt: Pflichtfeld rolle fehlt" }}{{ end }}
