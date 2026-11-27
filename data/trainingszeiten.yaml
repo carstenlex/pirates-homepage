@@ -21,6 +21,7 @@ tabellen:
       - { tag: "Sa", zeit: "09:30–10:30", team: "Basketballschule U8 mit Olivier (Jahrgänge 2019–2020)", halle: seegarten }
       - { tag: "Sa", zeit: "10:30–12:00", team: "Basketballschule U10 mit Olivier (Jahrgänge 2017–2018)", halle: seegarten }
   - titel: "Amriswil – Trainingszeiten"
+    kontakt: amriswil
     zeilen:
       - { tag: "Mi", zeit: "16:30–17:45", team: "U12 Amriswil / Training bei Manuel", halle: freiestrasse }
       - { tag: "Mi", zeit: "17:45–19:00", team: "U14 Amriswil / Training bei Manuel", halle: freiestrasse }

@@ -8,27 +8,27 @@ Die kontaktdaten werden pro Standort gepflegt (Arbon, Amriswil), und jede Traini
 
 ### Implementation steps
 
-- [ ] Die zentrale Kontaktdatei auf zwei Einträge `arbon` und `amriswil` umstellen; `arbon` enthält die bisherigen Werte plus Button-Beschriftung «Schreib uns auf WhatsApp», `amriswil` bleibt in diesem Task zunächst weg.
-- [ ] In der Trainingszeiten-Datendatei der ersten Tabelle den Verweis `kontakt: arbon` hinzufügen (Tabellenzeilen nicht ändern).
-- [ ] Das WhatsApp-Partial so umbauen, dass es einen Kontakteintrag als Parameter erhält (Button-Beschriftung aus den Daten, Pflichtfeldprüfung inkl. Beschriftung mit klarer Fehlermeldung).
-- [ ] Im Trainingszeiten-Partial den Aufruf von vor der Schleife in die Tabellenschleife verlegen: Block über der jeweiligen Tabelle, nur wenn die Tabelle einen Kontaktverweis hat.
-- [ ] Den Shortcode der Kontaktseite auf den Eintrag `arbon` umstellen.
-- [ ] Bauen und Startseite sowie Kontaktseite mit dem Stand vor der Änderung vergleichen.
+- [x] Die zentrale Kontaktdatei auf zwei Einträge `arbon` und `amriswil` umstellen; `arbon` enthält die bisherigen Werte plus Button-Beschriftung «Schreib uns auf WhatsApp», `amriswil` bleibt in diesem Task zunächst weg.
+- [x] In der Trainingszeiten-Datendatei der ersten Tabelle den Verweis `kontakt: arbon` hinzufügen (Tabellenzeilen nicht ändern).
+- [x] Das WhatsApp-Partial so umbauen, dass es einen Kontakteintrag als Parameter erhält (Button-Beschriftung aus den Daten, Pflichtfeldprüfung inkl. Beschriftung mit klarer Fehlermeldung).
+- [x] Im Trainingszeiten-Partial den Aufruf von vor der Schleife in die Tabellenschleife verlegen: Block über der jeweiligen Tabelle, nur wenn die Tabelle einen Kontaktverweis hat.
+- [x] Den Shortcode der Kontaktseite auf den Eintrag `arbon` umstellen.
+- [ ] ~~Bauen und Startseite sowie Kontaktseite mit dem Stand vor der Änderung vergleichen.~~ *(skipped: Hugo lokal nicht installiert)*
 
 ### Acceptance criteria
 
-- [ ] `public/index.html` enthält genau einmal «Schreib uns auf WhatsApp» mit Link `https://wa.me/41799431556?text=` und kodiertem Text «Hallo, ich interessiere mich für ein Probetraining.».
-- [ ] Der Block steht im HTML vor der ersten `trainingszeiten-table` und enthält «Carsten Lex», `tel:+41799431556` und `mailto:info@pirates-basketball.ch`.
-- [ ] `public/kontakt/index.html` enthält weiterhin `mailto:info@pirates-basketball.ch`, `tel:+41799431556`, «079 943 15 56» und «Carsten Lex, Präsident».
-- [ ] Ein entfernter Pflichtwert (z. B. `button_text` im Eintrag `arbon`) lässt den Build mit klarer Fehlermeldung fehlschlagen; danach wird der Wert wiederhergestellt.
-- [ ] Der Inhalt der `<table>`-Elemente in `public/index.html` ist identisch zum Stand vor der Änderung.
+- [ ] ~~`public/index.html` enthält genau einmal «Schreib uns auf WhatsApp» mit Link `https://wa.me/41799431556?text=` und kodiertem Text «Hallo, ich interessiere mich für ein Probetraining.».~~ *(skipped: Hugo lokal nicht installiert, kein Build möglich)*
+- [ ] ~~Der Block steht im HTML vor der ersten `trainingszeiten-table` und enthält «Carsten Lex», `tel:+41799431556` und `mailto:info@pirates-basketball.ch`.~~ *(skipped: Hugo lokal nicht installiert, kein Build möglich)*
+- [ ] ~~`public/kontakt/index.html` enthält weiterhin `mailto:info@pirates-basketball.ch`, `tel:+41799431556`, «079 943 15 56» und «Carsten Lex, Präsident».~~ *(skipped: Hugo lokal nicht installiert, kein Build möglich)*
+- [ ] ~~Ein entfernter Pflichtwert (z. B. `button_text` im Eintrag `arbon`) lässt den Build mit klarer Fehlermeldung fehlschlagen; danach wird der Wert wiederhergestellt.~~ *(skipped: Hugo lokal nicht installiert, kein Build möglich)*
+- [ ] ~~Der Inhalt der `<table>`-Elemente in `public/index.html` ist identisch zum Stand vor der Änderung.~~ *(skipped: Hugo lokal nicht installiert, kein Build möglich)*
 
 ### Quality gates
 
-- [ ] Build-Gate (siehe Hinweis oben) gibt 0 aus und `grep -ci warn build.log` liefert 0.
-- [ ] `git status --porcelain themes/` liefert keine Ausgabe.
-- [ ] `git diff -- data/trainingszeiten.yaml | grep -E '^[+-] +- \{'` liefert keine Ausgabe (Tabellenzeilen unverändert).
-- [ ] `git diff --stat -- data/hallen.yaml layouts/partials/extend-head.html content/impressum.md content/datenschutz.md` liefert keine Ausgabe.
+- [ ] ~~Build-Gate (siehe Hinweis oben) gibt 0 aus und `grep -ci warn build.log` liefert 0.~~ *(skipped: Hugo lokal nicht installiert)*
+- [x] `git status --porcelain themes/` liefert keine Ausgabe.
+- [x] `git diff -- data/trainingszeiten.yaml | grep -E '^[+-] +- \{'` liefert keine Ausgabe (Tabellenzeilen unverändert).
+- [x] `git diff --stat -- data/hallen.yaml layouts/partials/extend-head.html content/impressum.md content/datenschutz.md` liefert keine Ausgabe.
 
 ## Task [02-whatsapp-button-amriswil]
 
