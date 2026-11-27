@@ -1,5 +1,6 @@
 {{ with hugo.Data.trainingszeiten }}
   <div class="trainingszeiten mx-auto max-w-7xl px-6 py-8">
+    {{ partial "kontakt-whatsapp.html" . }}
     {{ range .tabellen }}
       <section{{ with .id }} id="{{ . }}"{{ end }} class="trainingszeiten-section">
         <h2 class="trainingszeiten-title">{{ .titel }}</h2>

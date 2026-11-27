@@ -1,0 +1,16 @@
+{{ $kontakt := hugo.Data.kontakt }}
+{{ if not $kontakt }}{{ errorf "kontakt: data/kontakt.yaml fehlt" }}{{ end }}
+{{ if not $kontakt.name }}{{ errorf "kontakt: Pflichtfeld name fehlt" }}{{ end }}
+{{ if not $kontakt.rolle }}{{ errorf "kontakt: Pflichtfeld rolle fehlt" }}{{ end }}
+{{ if not $kontakt.telefon_anzeige }}{{ errorf "kontakt: Pflichtfeld telefon_anzeige fehlt" }}{{ end }}
+{{ if not $kontakt.telefon_international }}{{ errorf "kontakt: Pflichtfeld telefon_international fehlt" }}{{ end }}
+{{ if not $kontakt.email }}{{ errorf "kontakt: Pflichtfeld email fehlt" }}{{ end }}
+{{ $feld := .Get "feld" }}
+{{ if eq $feld "email" }}
+E-Mail: <a href="mailto:{{ $kontakt.email }}">{{ $kontakt.email }}</a>
+{{ else if eq $feld "ansprechperson" }}
+{{ $kontakt.name }}, {{ $kontakt.rolle }}<br>
+Mobil: <a href="tel:+{{ $kontakt.telefon_international }}">{{ $kontakt.telefon_anzeige }}</a>
+{{ else }}
+{{ errorf "kontakt: unbekanntes Feld %q (erwartet: email oder ansprechperson)" $feld }}
+{{ end }}

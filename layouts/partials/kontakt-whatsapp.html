@@ -1,0 +1,15 @@
+{{ $kontakt := hugo.Data.kontakt }}
+{{ if not $kontakt }}{{ errorf "kontakt-whatsapp: data/kontakt.yaml fehlt" }}{{ end }}
+{{ if not $kontakt.name }}{{ errorf "kontakt-whatsapp: Pflichtfeld name fehlt" }}{{ end }}
+{{ if not $kontakt.telefon_anzeige }}{{ errorf "kontakt-whatsapp: Pflichtfeld telefon_anzeige fehlt" }}{{ end }}
+{{ if not $kontakt.telefon_international }}{{ errorf "kontakt-whatsapp: Pflichtfeld telefon_international fehlt" }}{{ end }}
+{{ if not $kontakt.email }}{{ errorf "kontakt-whatsapp: Pflichtfeld email fehlt" }}{{ end }}
+{{ if not $kontakt.whatsapp_text }}{{ errorf "kontakt-whatsapp: Pflichtfeld whatsapp_text fehlt" }}{{ end }}
+<div class="kontakt-whatsapp">
+  <a class="kontakt-whatsapp-button" href="https://wa.me/{{ $kontakt.telefon_international }}?text={{ $kontakt.whatsapp_text | urlquery }}" target="_blank" rel="noreferrer">Schreib uns auf WhatsApp</a>
+  <div class="kontakt-whatsapp-details">
+    <span>{{ $kontakt.name }}</span>
+    <a href="tel:+{{ $kontakt.telefon_international }}">{{ $kontakt.telefon_anzeige }}</a>
+    <a href="mailto:{{ $kontakt.email }}">{{ $kontakt.email }}</a>
+  </div>
+</div>

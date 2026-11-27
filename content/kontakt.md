@@ -10,12 +10,11 @@ Basketball Oberthurgau Pirates
 Tennisstrasse 12  
 9320 Arbon
 
-E-Mail: [info@pirates-basketball.ch](mailto:info@pirates-basketball.ch)
+{{< kontakt feld="email" >}}
 
 ## Ansprechperson
 
-Carsten Lex, Präsident  
-Mobil: <a href="tel:+41799431556">079 943 15 56</a>
+{{< kontakt feld="ansprechperson" >}}
 
 ## Trainingshallen
 

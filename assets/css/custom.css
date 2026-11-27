@@ -61,6 +61,43 @@ h1, h2, h3 {
   font-style: italic;
 }
 
+/* Kontakt über den Trainingszeiten */
+:root {
+  --whatsapp-green: #25d366;
+}
+.kontakt-whatsapp {
+  margin-bottom: 2rem;
+}
+.kontakt-whatsapp-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.375rem;
+  background-color: var(--whatsapp-green);
+  color: rgb(0 0 0);
+  font-weight: 700;
+  line-height: 1.5rem;
+  text-decoration: none;
+}
+.kontakt-whatsapp-button:hover {
+  filter: brightness(0.9);
+}
+.kontakt-whatsapp-button:focus-visible {
+  outline: 3px solid rgb(255 255 255);
+  outline-offset: 3px;
+}
+.kontakt-whatsapp-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.75rem;
+}
+.kontakt-whatsapp-details a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 /* Trainingszeiten: Kartenansicht auf schmalen Bildschirmen */
 @media (max-width: 639.98px) {
   .trainingszeiten-table,
