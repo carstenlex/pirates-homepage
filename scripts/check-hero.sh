@@ -40,8 +40,8 @@ run_case() { # name count
   if [ ! -f "$html" ]; then errs="$errs index.html fehlt;"; else
     local slides eager lazy
     slides=$(grep -oE 'class="?hero-slideshow__slide[" ]' "$html" | wc -l)
-    eager=$(grep -o 'loading=eager' "$html" | wc -l)
-    lazy=$(grep -o 'loading=lazy' "$html" | wc -l)
+    eager=$(grep -oE '<img[^>]*hero-slideshow__slide[^>]*>' "$html" | grep -o 'loading=eager' | wc -l)
+    lazy=$(grep -oE '<img[^>]*hero-slideshow__slide[^>]*>' "$html" | grep -o 'loading=lazy' | wc -l)
     [ "$slides" -eq "$n" ] || errs="$errs Slides=$slides erwartet $n;"
     if [ "$n" -gt 0 ]; then
       [ "$eager" -eq 1 ] || errs="$errs eager=$eager erwartet 1;"
