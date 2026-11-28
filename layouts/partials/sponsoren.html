@@ -1,0 +1,31 @@
+{{ with hugo.Data.sponsoren }}
+  {{ $eintraege := slice }}
+  {{ with .hauptsponsor }}{{ $eintraege = $eintraege | append (dict "rolle" "Hauptsponsor" "e" .) }}{{ end }}
+  {{ range .partner }}{{ $eintraege = $eintraege | append (dict "rolle" "Partner" "e" .) }}{{ end }}
+  {{ if $eintraege }}
+  <section class="sponsoren" aria-label="Sponsoren">
+    {{ range where $eintraege "rolle" "Hauptsponsor" }}
+      {{ template "sponsoren-eintrag" (dict "e" .e "rolle" .rolle "klasse" "sponsoren-haupt") }}
+    {{ end }}
+    {{ with where $eintraege "rolle" "Partner" }}
+      <div class="sponsoren-partner">
+        {{ range . }}
+          {{ template "sponsoren-eintrag" (dict "e" .e "rolle" .rolle "klasse" "sponsoren-partner-eintrag") }}
+        {{ end }}
+      </div>
+    {{ end }}
+  </section>
+  {{ end }}
+{{ end }}
+
+{{ define "sponsoren-eintrag" }}
+  {{ $e := .e }}
+  {{ if not $e.name }}{{ errorf "sponsoren: %s ohne 'name'" .rolle }}{{ end }}
+  {{ if not $e.url }}{{ errorf "sponsoren: %s %q ohne 'url'" .rolle $e.name }}{{ end }}
+  {{ if not $e.logo }}{{ errorf "sponsoren: %s %q ohne 'logo'" .rolle $e.name }}{{ end }}
+  {{ $logo := resources.Get $e.logo }}
+  {{ if not $logo }}{{ errorf "sponsoren: Logo %q von %q nicht gefunden (Ablage unter assets/)" $e.logo $e.name }}{{ end }}
+  <div class="{{ .klasse }}">
+    <a class="sponsoren-link" href="{{ $e.url }}" target="_blank" rel="noopener noreferrer"><img class="sponsoren-logo" src="{{ $logo.RelPermalink }}" width="{{ $logo.Width }}" height="{{ $logo.Height }}" alt="{{ $e.name }}" loading="lazy"></a>
+  </div>
+{{ end }}

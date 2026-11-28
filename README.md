@@ -119,6 +119,14 @@ Der Abschnitt „Nächste Spiele" wird aus einem öffentlichen Google-Kalender e
 - **Fehlerfälle:** Ist der Kalender nicht erreichbar, erscheint „Die Spieltermine sind zurzeit nicht verfügbar", der Build läuft aber durch (Warnung im Log). Ohne Termine steht dort „Zurzeit sind keine Spiele eingetragen".
 - **Test:** Mit dem Parameter `spielterminHeute` in `hugo.toml` (z. B. `"2026-09-01"`) lässt sich ein anderes „Heute" simulieren. Danach wieder entfernen.
 
+## Sponsoren im Footer pflegen
+
+Auf jeder Seite zeigt der Footer ein Sponsoren-Banner (Hauptsponsor gross, Partner kleiner). Die Daten stehen zentral in `data/sponsoren.yaml`, das Layout muss nicht angefasst werden.
+
+- **Weiteren Sponsor hinzufügen:** Logo (PNG/JPEG, mindestens doppelt so breit wie die Anzeige, siehe `assets/css/custom.css`) in `assets/img/sponsoren/` ablegen und unter `partner:` einen Eintrag mit `name`, `url` und `logo` (Pfad relativ zu `assets/`, z. B. `img/sponsoren/neu.png`) ergänzen. Der `name` dient als Alternativtext.
+- **Fehlendes Logo:** Der Build bricht mit einer Fehlermeldung ab, die den Pfad nennt.
+- **Prüfung:** `bash scripts/check-sponsoren.sh` baut die Seite temporär und prüft auf allen Seiten Links, `target`/`rel`, `alt` und Logo-Dateien. Bei einem zusätzlichen Sponsor die erwarteten Links und die Logo-Anzahl im Skript anpassen.
+
 ## Hugo-Version
 
 **Hugo extended 0.167.0** – festgelegt an genau einer Stelle: `HUGO_VERSION` in `.github/workflows/hugo.yml`. Lokal dieselbe Version verwenden, z. B. unter Windows:

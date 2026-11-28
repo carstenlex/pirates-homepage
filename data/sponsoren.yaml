@@ -1,0 +1,15 @@
+# Sponsoren im Footer. Logos liegen unter assets/ (Pfad relativ zu assets/).
+hauptsponsor:
+  name: Raiffeisen
+  url: https://www.raiffeisen.ch
+  logo: img/sponsoren/raiffeisenlogorgb.png
+partner:
+  - name: Jugend und Sport
+    url: https://www.jugendundsport.ch
+    logo: img/sponsoren/jugendundsportwhite.png
+  - name: Cool and Clean
+    url: https://www.coolandclean.ch
+    logo: img/sponsoren/cool-clean.png
+  - name: IG Sport Arbon
+    url: https://www.sportarbon.ch
+    logo: img/sponsoren/ig-sport-arbon-logo.jpeg
