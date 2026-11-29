@@ -446,7 +446,7 @@ html {
 }
 .sponsoren-logo {
   display: block;
-  width: 260px;
+  width: 520px;
   max-width: 100%;
   height: auto;
   margin: 0;
@@ -464,5 +464,8 @@ html {
   max-width: 100%;
 }
 .sponsoren-partner .sponsoren-logo {
-  width: 120px;
+  width: 240px;
+}
+.sponsoren-haupt .sponsoren-link {
+  background: transparent;
 }
